@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pigs Might Fly – Pocklington Porkers</title>
+<meta name="description" content="Flap the Porky down Percy Road, between the Pock 7s cups and the pints.">
+<meta name="theme-color" content="#1E4D26">
+<link rel="icon" href="img/pig-mid.svg" type="image/svg+xml">
+<link rel="preload" href="lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" class="stage" data-screen="loading">
+  <canvas id="game" role="img" aria-label="Pigs Might Fly game. Tap or press space to flap."></canvas>
+
+  <p class="screen loading" data-for="loading">Loading…</p>
+
+  <section class="screen" data-for="start" aria-label="Start">
+    <h1><img class="title" src="img/title.svg" alt="Pigs Might Fly"></h1>
+    <button class="art play" id="play" type="button"><img src="img/button-play.svg" alt="Play"></button>
+    <button class="text-button start-board" data-open-board type="button" hidden>Leaderboard</button>
+    <p class="hint">Tap or press space to flap</p>
+  </section>
+
+  <section class="screen tap" data-for="intro" aria-label="How to play">
+    <img class="intro-pig-high" src="img/pig-up.svg" alt="">
+    <div class="intro-plinth"></div>
+    <img class="intro-cup" src="img/cup.svg" alt="">
+    <p class="card card-high">Fly too high<br>and go into<br>the cup</p>
+    <div class="intro-mats"></div>
+    <img class="intro-pint" src="img/pint.svg" alt="">
+    <img class="intro-pig-low" src="img/pig-hit.svg" alt="">
+    <p class="card card-low">Not high enough<br>and you'll hit<br>the beers!</p>
+    <p class="hint">Tap to start</p>
+  </section>
+
+  <section class="screen tap" data-for="ready" aria-label="Get ready">
+    <p class="ready">Tap to flap</p>
+  </section>
+
+  <section class="screen tap" data-for="paused" aria-label="Paused">
+    <p class="ready">Paused<br>Tap to carry on</p>
+  </section>
+
+  <section class="screen" data-for="over" aria-label="Game over">
+    <h2><img class="over-title" src="img/game-over.svg" alt="Game over"></h2>
+    <div class="score-card">
+      <div class="medal-cell"><span class="label">Medal</span><span class="medal" id="medal" role="img" aria-label="No medal"></span></div>
+      <dl>
+        <div><dt class="label">Score</dt><dd id="score">0</dd></div>
+        <div><dt class="label">Best</dt><dd id="best">0</dd></div>
+      </dl>
+    </div>
+    <form id="submit-form" class="submit" hidden>
+      <label for="nickname">Nickname for the leaderboard</label>
+      <div class="row">
+        <input id="nickname" name="nickname" type="text" maxlength="12" autocomplete="nickname" autocapitalize="words" spellcheck="false" required>
+        <button type="submit" id="submit-button">Add</button>
+      </div>
+    </form>
+    <p id="submit-note" class="note" role="status"></p>
+    <button class="art again" id="again" type="button"><img src="img/button-again.svg" alt="Go again"></button>
+    <button class="text-button over-board" data-open-board type="button" hidden>Leaderboard</button>
+  </section>
+
+  <section class="screen board-screen" data-for="board" aria-label="Leaderboard">
+    <div class="board">
+      <h2>Leaderboard</h2>
+      <div class="tabs">
+        <button type="button" data-board="season" aria-pressed="true">This season</button>
+        <button type="button" data-board="all" aria-pressed="false">All time</button>
+      </div>
+      <p id="board-note" class="note" role="status"></p>
+      <ol id="board-list"></ol>
+      <button type="button" class="back" id="board-back">Back</button>
+    </div>
+  </section>
+</main>
+<a class="home" href="../">Back to the Porkers</a>
+<noscript>This game needs JavaScript turned on.</noscript>
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

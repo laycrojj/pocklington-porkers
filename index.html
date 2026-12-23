@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonts are subset to only the characters used, so each download is tiny -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=POCKLINGTRESCominsg.%20&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=POCKLINGTRESCominsg.layMhtF%20&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&text=0123456789DaysuntilPock7sTdy!%20&display=swap">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -22,7 +22,7 @@
     color: #1E4D26;
     font-family: "Luckiest Guy", "Arial Black", Impact, system-ui, sans-serif;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.5vh;
     justify-items: center;
@@ -60,6 +60,24 @@
     line-height: 1;
     color: #2F6B38;
   }
+
+  .play {
+    display: inline-block;
+    padding: 0.78em 1em 0.66em;
+    border-radius: 0.6em;
+    background: #1E4D26;
+    color: #F0DFC7;
+    box-shadow: 0 0.2em 0 #E3B43A;
+    font-size: clamp(1.1rem, min(5vw, 3.4vh), 1.7rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    text-decoration: none;
+    margin-bottom: 0.2em;
+  }
+
+  .play:hover { background: #2F6B38; }
+  .play:active { transform: translateY(0.12em); box-shadow: 0 0.08em 0 #E3B43A; }
+  .play:focus-visible { outline: 3px solid #1E4D26; outline-offset: 0.35em; }
 
   /* The middle row is a size container, so Porky can fit whichever is tighter: width or height */
   .stage {
@@ -154,6 +172,8 @@
   </main>
 
   <p class="soon">Coming soon...</p>
+
+  <a class="play" href="pigs-might-fly/">Play Pigs Might Fly</a>
 
 <script>
   // Size the title words to fill the arch / width exactly, once the font has loaded

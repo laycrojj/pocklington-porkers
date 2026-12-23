@@ -1,0 +1,11 @@
+# Cloudflare wrangler temporary files
+.wrangler/
+
+# Local secrets, if you ever add any
+.dev.vars*
+.env*
+
+node_modules/
+
+# Nickname filter word list, kept private in Cloudflare
+leaderboard-worker/blocked-words.json

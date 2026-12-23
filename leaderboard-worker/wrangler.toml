@@ -1,0 +1,8 @@
+name = "porkers-leaderboard"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "porkers-leaderboard"
+database_id = "1a393fa7-6802-4758-96d4-ecf9da47e239"   # not a secret, safe to commit
